@@ -1,0 +1,13 @@
+UDP TEST : 
+
+rpicam-vid -t 0 --inline -o udp://169.254.86.38:8554
+
+udp://@:8554 :demux=h264
+udp://169.254.86.38:8554 :demux=h264
+
+rpicam-vid -t 0 -b 2000000 -fps 30 --width 800 --height 600 -o - | nc -p 1904 -u 169.254.86.38 8554
+
+vlc -vvv udp://@:8554 :demux=h264
+
+
+

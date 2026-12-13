@@ -1,0 +1,16 @@
+RTSP Codes
+
+rtsp://169.254.86.38:8554/stream
+
+rpicam-vid -t 0 --framerate 15 --width 640 --height 480 --inline -o - | cvlc stream:///dev/stdin --sout '#rtp{sdp=rtsp://169.254.86.38:8554/stream1}' :demux=h264
+rtsp://169.254.86.38:8554/stream1
+
+--OVERCLOCKED--
+
+rpicam-vid --level 4.2 --framerate 120 --width 1280 --height 720 --save-pts timestamp.pts -o video.264 -t 10000 --denoise cdn_off -n
+
+
+UDP : 
+
+rpicam-vid -t 0 --inline -o udp://169.254.86.38:8554
+udp://169.254.86.38:8554 :demux=h264

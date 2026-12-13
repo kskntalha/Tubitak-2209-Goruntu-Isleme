@@ -1,0 +1,18 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pem
+*.key
+*.user
+*.onnx
+*.rar
+*.zip
+*.mp4
+*.exe
+/fatura/
+/video edit/
+/rapor/
+/sonuc.docx

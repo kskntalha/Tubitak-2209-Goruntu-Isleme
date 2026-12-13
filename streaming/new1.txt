@@ -1,0 +1,42 @@
+
+sudo nano ~/stream.sh
+
+#!/bin/bash
+libcamera-vid -t 0 --inline --width 1920 --height 1080 --framerate 15 -o - | cvlc -vvv stream:///dev/stdin --sout '#rtp{sdp=rtsp://:8554/stream}' :demux=h264
+
+#!/bin/bash
+libcamera-vid -t 0 --inline --width 1280 --height 768 --framerate 120 -o - | cvlc -vvv stream:///dev/stdin --sout '#rtp{sdp=rtsp://:8554/stream}' :demux=h265 :fps=120
+
+
+sudo chmod +x /home/user/stream.sh
+
+sudo nano /lib/systemd/system/stream.service
+
+[Unit]
+Description=Custom Webcam Streaming Service
+After=multi-user.target
+[Service]
+Type=simple
+ExecStart=/home/user/stream.sh
+Restart=on-abort
+[Install]
+WantedBy=multi-user.target
+
+sudo chmod 644 /lib/systemd/system/stream.service
+
+sudo systemctl enable stream.service
+
+sudo service stream start
+
+sudo service stream status
+
+rtsp://169.254.86.38:8554/stream
+
+rtsp://192.168.1.38:8554/stream
+
+
+raspivid -o - -t 0 -w 1280 -h 720 -fps 25 -b 4000000 -g 50 | ffmpeg -re -ar 44100 -ac 2 -acodec pcm_s16le -f s16le -ac 2 -i /dev/zero -f h264 -i - -vcodec copy -acodec aac -ab 128k -g 50 -strict experimental -f flv rtmp://169.254.86.38:8554/feeder
+rtsp rtsp://localhost:8554/MyStreamName
+
+rpicam-vid -t 0 --inline -o udp://169.254.86.38:8554
+rpicam-vid -t 0 --inline --listen -o tcp://169.254.86.38:8554
